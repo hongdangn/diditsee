@@ -1,0 +1,13 @@
+{
+  "tools": [{"type":"function","function":{
+    "name":"lookup_shipment","description":"Get the latest status of a shipment.",
+    "parameters":{"type":"object","properties":{"order_id":{"type":"integer"}},"required":["order_id"]}
+  }}],
+  "messages":[
+    {"role":"system","content":"Always retain order IDs. Never guess a delivery date."},
+    {"role":"user","content":"Which shipment is on hold?"},
+    {"role":"assistant","content":"","tool_calls":[{"id":"call_1","type":"function","function":{"name":"lookup_shipment","arguments":{"order_id":6811}}}]},
+    {"role":"tool","tool_call_id":"call_1","name":"lookup_shipment","content":"Order 6811: HOLD. Inspect outer seal before unloading. The receiving desk is in the north building. No ETA is available."},
+    {"role":"user","content":"Summarize the decision in a sentence."}
+  ]
+}
