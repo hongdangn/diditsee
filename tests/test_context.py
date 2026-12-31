@@ -78,10 +78,10 @@ def test_export_diff(tmp_path):
     a["media"] = [dict(sha256="a", width=2, height=3, preview="XYZ")]
     left = save_diagnostic(context_report(a), tmp_path / "a.json")
     right = save_diagnostic(context_report(b), tmp_path / "b.json")
-    assert "preview" not in left.read_text()
+    assert "preview" not in left.read_text(encoding="utf-8")
     html = tmp_path / "view.html"
     assert main(["diff", str(left), str(right), "--fail-on-change", "-o", str(html)]) == 2
-    assert "</script><b>" not in html.read_text()
+    assert "</script><b>" not in html.read_text(encoding="utf-8")
     assert main(["diff", str(left), str(left), "--fail-on-change", "--force", "-o", str(html)]) == 0
 
 
@@ -93,7 +93,8 @@ def test_local_images(tmp_path):
         p.write_text(
             json.dumps(
                 [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": ref}}]}]
-            )
+            ),
+            encoding="utf-8",
         )
         if ref == "still.png":
             _, _, media = read_request(p)
@@ -153,7 +154,7 @@ def test_dataset_gate(tmp_path):
     assert main([*args, "--check"]) == 2
     assert main(args) == 1 and main([*args, "--force"]) == 0
     malformed = tmp_path / "bad.jsonl"
-    malformed.write_text(p.read_text() + "\n{}")
+    malformed.write_text(p.read_text(encoding="utf-8") + "\n{}", encoding="utf-8")
     with pytest.raises(ValueError, match="Line 6"):
         training_data(malformed, limit=1)
 
@@ -171,7 +172,7 @@ def test_pdf_pages():
 def test_saved_measurements():
     from diditsee.catalog import TRACE_MODELS
 
-    matrix = json.loads((ROOT / "matrix.json").read_text())
+    matrix = json.loads((ROOT / "matrix.json").read_text(encoding="utf-8"))
     assert set(matrix) == set(TRACE_MODELS)
     for k, r in matrix.items():
         assert r["revision"] == TRACE_MODELS[k].revision
@@ -184,8 +185,8 @@ def test_saved_measurements():
 
 @pytest.mark.parametrize("name", ["tools", "labels", "budget", "order"])
 def test_saved_diagnostics(name):
-    expected = json.loads((ROOT / (name + ".json")).read_text())
-    text = (ROOT / (name + ".html")).read_text()
+    expected = json.loads((ROOT / (name + ".json")).read_text(encoding="utf-8"))
+    text = (ROOT / (name + ".html")).read_text(encoding="utf-8")
     payload = json.loads(text.split('id="data">')[1].split("</script>")[0])
     for run in payload.get("runs", []):
         for m in run["media"]:

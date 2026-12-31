@@ -65,7 +65,7 @@ def test_player(page, clip, tmp_path):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     with page.expect_download() as capture:
         page.locator("#download").click()
-    assert json.loads(capture.value.path().read_text()) == report.data
+    assert json.loads(capture.value.path().read_text(encoding="utf-8")) == report.data
 
 
 def test_live_events(page, clip, vfr, tmp_path):

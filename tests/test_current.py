@@ -165,6 +165,6 @@ def test_context_cli(tmp_path):
         str(output),
     ]
     assert main(args) == 2
-    data = json.loads(saved.read_text())
+    data = json.loads(saved.read_text(encoding="utf-8"))
     assert data["diff"]["media_order"] and data["diff"]["same_ids"]
     assert all("answer" not in r and "split_visual_block" in r["issues"] for r in data["runs"])

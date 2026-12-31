@@ -105,7 +105,7 @@ def test_imported_indices(clip, tmp_path):
     from diditsee import Report
 
     source = tmp_path / "indices.json"
-    source.write_text("[0,1,1,11]")
+    source.write_text("[0,1,1,11]", encoding="utf-8")
     path = tmp_path / "import.html"
     args = [
         "inspect",
@@ -126,7 +126,7 @@ def test_imported_indices(clip, tmp_path):
     assert r.runs[0]["repeats"] == 1 and r.runs[1]["coverage"] == 1
     assert main([*args, "--frames", "4"]) == 1
     for invalid in ("[10,1]", "[]", "[12]", "[1.0]", "[true]", '{"indices":[1]}'):
-        source.write_text(invalid)
+        source.write_text(invalid, encoding="utf-8")
         assert main(args) == 1
     assert main([*args, "--json", str(source)]) == 1
 

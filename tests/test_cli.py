@@ -24,7 +24,7 @@ def test_cli_roundtrip(clip, tmp_path):
         str(data),
     ]
     assert main(command + ["--fail-on-miss"]) == 2
-    assert out.exists() and json.loads(data.read_text())["runs"][1]["coverage"] == 1
+    assert out.exists() and json.loads(data.read_text(encoding="utf-8"))["runs"][1]["coverage"] == 1
     assert main(command) == 1
     assert main(command + ["--force"]) == 0
     args = ["compare", str(out), str(out), "-o", str(tmp_path / "both.html"), "--fail-on-change"]
@@ -38,9 +38,9 @@ def test_errors(tmp_path, still):
     assert main(["inspect", str(still), "--fail-on-miss", "-o", str(dest)]) == 1
     assert not dest.exists()
     assert main(["inspect", str(still), "--max-drift-ms", "50", "-o", str(dest)]) == 1
-    dest.write_text("keep")
+    dest.write_text("keep", encoding="utf-8")
     assert main(["inspect", str(dest), "-o", str(dest), "--force"]) == 1
-    assert dest.read_text() == "keep"
+    assert dest.read_text(encoding="utf-8") == "keep"
     assert main(["compare", str(dest), str(dest), "-o", str(tmp_path / "compare.html")]) == 1
 
 
