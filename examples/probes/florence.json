@@ -1,0 +1,176 @@
+{
+  "schema": "diditsee/1",
+  "source": {
+    "name": "beacon.png",
+    "sha256": "99a98b881ed083b988c0ea97c3f70084e32f86a14a3d246763457a8e887a4b8c",
+    "kind": "image",
+    "times": [
+      0.0
+    ],
+    "width": 640,
+    "height": 360,
+    "duration": 0.0,
+    "fps": null,
+    "timing": "still",
+    "vfr": false
+  },
+  "runs": [
+    {
+      "backend": "transformers",
+      "model": "Florence-2-base",
+      "revision": null,
+      "question": "<CAPTION>",
+      "mode": "image",
+      "base": "image",
+      "indices": [
+        0
+      ],
+      "max_edge": 384,
+      "input_size": [
+        384,
+        216
+      ],
+      "requested_frames": null,
+      "runtime": {
+        "python": "3.12.16",
+        "av": "19.1.0",
+        "numpy": "2.5.5",
+        "Pillow": "13.0.0"
+      },
+      "selected": 1,
+      "unique": 1,
+      "repeats": 0,
+      "skipped": 0,
+      "events": [],
+      "covered": 0,
+      "coverage": null,
+      "tokens": 577,
+      "prompt_tokens": 585,
+      "prompt": "<image>×577<s>What does the image describe?</s>",
+      "processed_size": [
+        768,
+        768
+      ],
+      "tensor_shape": [
+        1,
+        3,
+        768,
+        768
+      ],
+      "dtype": "float32",
+      "prompt_sha256": "76e1d14c6bfd08c84425b5d6251a2bf7ba4b9841b529024abe2f5f8e8ff322e8",
+      "tensor_sha256": "2b400163d5012bbf93a847acc568dc39fb92da7378b861b2d645179fc670f571",
+      "bf16_sha256": "6106c831ad1a7754cbc980d5bae22a348fe710055184c5625d519e472076f53f",
+      "auxiliary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "view_count": 1,
+      "global_view": 0,
+      "family": "florence",
+      "versions": {
+        "transformers": "5.5.4",
+        "torch": "2.9.1+cpu",
+        "torchvision": "0.24.1+cpu"
+      },
+      "generation": {
+        "device": "cpu",
+        "max_new_tokens": 24,
+        "do_sample": false,
+        "num_beams": 1,
+        "early_stopping": false
+      },
+      "answer": "A cable car going up a mountain at night."
+    },
+    {
+      "backend": "transformers",
+      "model": "Florence-2-base",
+      "revision": null,
+      "question": "<CAPTION>",
+      "mode": "blind",
+      "base": "image",
+      "indices": [
+        0
+      ],
+      "max_edge": 384,
+      "input_size": [
+        384,
+        216
+      ],
+      "requested_frames": null,
+      "runtime": {
+        "python": "3.12.16",
+        "av": "19.1.0",
+        "numpy": "2.5.5",
+        "Pillow": "13.0.0"
+      },
+      "selected": 1,
+      "unique": 1,
+      "repeats": 0,
+      "skipped": 0,
+      "events": [],
+      "covered": 0,
+      "coverage": null,
+      "tokens": 577,
+      "prompt_tokens": 585,
+      "prompt": "<image>×577<s>What does the image describe?</s>",
+      "processed_size": [
+        768,
+        768
+      ],
+      "tensor_shape": [
+        1,
+        3,
+        768,
+        768
+      ],
+      "dtype": "float32",
+      "prompt_sha256": "76e1d14c6bfd08c84425b5d6251a2bf7ba4b9841b529024abe2f5f8e8ff322e8",
+      "tensor_sha256": "fb2b548f91765e855e5e526dfc598eec2282880ef21f36a47532ba00d519d831",
+      "bf16_sha256": "fe5052f67a554f09c6a228f7fcdaccf8b9776329228c400f4dac02018906d550",
+      "auxiliary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "view_count": 1,
+      "global_view": 0,
+      "family": "florence",
+      "versions": {
+        "transformers": "5.5.4",
+        "torch": "2.9.1+cpu",
+        "torchvision": "0.24.1+cpu"
+      },
+      "generation": {
+        "device": "cpu",
+        "max_new_tokens": 24,
+        "do_sample": false,
+        "num_beams": 1,
+        "early_stopping": false
+      },
+      "answer": "a gray background with a white border and a black border",
+      "control": "RGB(128,128,128) before processing"
+    }
+  ],
+  "probe": {
+    "decisions": [
+      {
+        "step": 2,
+        "token": "A",
+        "alternative": "a",
+        "original": 0.4578733964774169,
+        "control": 0.001157740167942748,
+        "bits": 8.627493428172288,
+        "diverged": true
+      }
+    ],
+    "step_limit": 128
+  },
+  "diff": {
+    "only_a": [],
+    "only_b": [],
+    "jaccard": 1.0,
+    "same_order": true,
+    "same_evidence": true,
+    "tensor_sha256": false,
+    "bf16_sha256": false,
+    "prompt_sha256": true,
+    "grid": null,
+    "answer": false,
+    "tensor_shape": true,
+    "auxiliary_sha256": true
+  }
+}
