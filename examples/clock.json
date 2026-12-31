@@ -1,0 +1,224 @@
+{
+  "schema": "diditsee/1",
+  "source": {
+    "name": "variable.mkv",
+    "sha256": "c9caab5af2eb9a3c30d905cc81bf2c45ee7b8b1538fc2e5e066cb7c49d97278a",
+    "kind": "video",
+    "times": [
+      0.0,
+      0.04,
+      0.16,
+      1.08,
+      1.1,
+      1.15
+    ],
+    "width": 320,
+    "height": 180,
+    "duration": 1.25,
+    "fps": 10.0,
+    "timing": "pts",
+    "vfr": true
+  },
+  "runs": [
+    {
+      "backend": "transformers",
+      "model": "Qwen3.5-0.8B",
+      "revision": null,
+      "question": "Describe what happens.",
+      "mode": "native",
+      "base": "native",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "max_edge": null,
+      "input_size": [
+        320,
+        180
+      ],
+      "requested_frames": 6,
+      "runtime": {
+        "python": "3.12.16",
+        "av": "19.1.0",
+        "numpy": "2.5.5",
+        "Pillow": "13.0.0"
+      },
+      "selected": 6,
+      "unique": 6,
+      "repeats": 0,
+      "skipped": 0,
+      "events": [],
+      "covered": 0,
+      "coverage": null,
+      "tokens": 180,
+      "grid": [
+        3,
+        12,
+        20
+      ],
+      "group_size": 2,
+      "padding": 0,
+      "processed_size": [
+        320,
+        192
+      ],
+      "tensor_sha256": "4cf5c0ff6a162bdc6b55c35f16b73ad5a4f2490f36ea774c5cb05fd1859023f3",
+      "tensor_shape": [
+        720,
+        1536
+      ],
+      "dtype": "float32",
+      "prompt_sha256": "6859c6e0ec378e0ce9bd19b65ef886f8ee100e45e79994c2f88e28723c22f0a6",
+      "prompt_tokens": 220,
+      "prompt": "<|im_start|>user\n<0.1 seconds><|vision_start|><|video_pad|>×60<|vision_end|><0.2 seconds><|vision_start|><|video_pad|>×60<|vision_end|><0.5 seconds><|vision_start|><|video_pad|>×60<|vision_end|>Describe what happens.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "groups": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "pts": 0.02,
+          "timestamp": 0.1,
+          "error": 0.08
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "pts": 0.62,
+          "timestamp": 0.2,
+          "error": 0.42
+        },
+        {
+          "indices": [
+            4,
+            5
+          ],
+          "pts": 1.125,
+          "timestamp": 0.5,
+          "error": 0.625
+        }
+      ],
+      "timestamp_count": 3,
+      "max_error": 0.625,
+      "bf16_sha256": "2f985660342b2a2bd6eef41183f5a15e73110bd911502a4cb14432b28f7d95da",
+      "versions": {
+        "transformers": "5.5.4",
+        "torch": "2.9.1+cpu",
+        "torchvision": "0.24.1+cpu"
+      },
+      "clock": "index / fps"
+    },
+    {
+      "backend": "transformers",
+      "model": "Qwen3.5-0.8B",
+      "revision": null,
+      "question": "Describe what happens.",
+      "mode": "timestamps",
+      "base": "native",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "max_edge": null,
+      "input_size": [
+        320,
+        180
+      ],
+      "requested_frames": 6,
+      "runtime": {
+        "python": "3.12.16",
+        "av": "19.1.0",
+        "numpy": "2.5.5",
+        "Pillow": "13.0.0"
+      },
+      "selected": 6,
+      "unique": 6,
+      "repeats": 0,
+      "skipped": 0,
+      "events": [],
+      "covered": 0,
+      "coverage": null,
+      "tokens": 180,
+      "grid": [
+        3,
+        12,
+        20
+      ],
+      "group_size": 2,
+      "padding": 0,
+      "processed_size": [
+        320,
+        192
+      ],
+      "tensor_sha256": "4cf5c0ff6a162bdc6b55c35f16b73ad5a4f2490f36ea774c5cb05fd1859023f3",
+      "tensor_shape": [
+        720,
+        1536
+      ],
+      "dtype": "float32",
+      "prompt_sha256": "a0913d9201a5a83723e61f80829ac3dcd9644ed8aae785a7dbb2f0b52be6d2d6",
+      "prompt_tokens": 220,
+      "prompt": "<|im_start|>user\n<0.0 seconds><|vision_start|><|video_pad|>×60<|vision_end|><0.6 seconds><|vision_start|><|video_pad|>×60<|vision_end|><1.1 seconds><|vision_start|><|video_pad|>×60<|vision_end|>Describe what happens.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "groups": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "pts": 0.02,
+          "timestamp": 0.0,
+          "error": 0.02
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "pts": 0.62,
+          "timestamp": 0.6,
+          "error": 0.020000000000000018
+        },
+        {
+          "indices": [
+            4,
+            5
+          ],
+          "pts": 1.125,
+          "timestamp": 1.1,
+          "error": 0.02499999999999991
+        }
+      ],
+      "timestamp_count": 3,
+      "max_error": 0.02499999999999991,
+      "bf16_sha256": "2f985660342b2a2bd6eef41183f5a15e73110bd911502a4cb14432b28f7d95da",
+      "versions": {
+        "transformers": "5.5.4",
+        "torch": "2.9.1+cpu",
+        "torchvision": "0.24.1+cpu"
+      },
+      "clock": "pts intervention"
+    }
+  ],
+  "diff": {
+    "only_a": [],
+    "only_b": [],
+    "jaccard": 1.0,
+    "same_order": true,
+    "same_evidence": true,
+    "tensor_sha256": true,
+    "bf16_sha256": true,
+    "prompt_sha256": false,
+    "grid": true,
+    "answer": null
+  }
+}

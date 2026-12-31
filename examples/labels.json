@@ -1,0 +1,137 @@
+{
+  "schema": "diditsee/training/1",
+  "rows": 4,
+  "failed": 2,
+  "targets": 8,
+  "attended": 17,
+  "counts": {
+    "no_usable_targets": 1,
+    "unexpected_target": 1,
+    "labeled_padding": 1
+  },
+  "examples": [
+    {
+      "line": 2,
+      "length": 3,
+      "attended": 3,
+      "targets": 0,
+      "issues": {
+        "no_usable_targets": {
+          "count": 1,
+          "first": 0
+        }
+      },
+      "ids": [
+        1,
+        41,
+        16
+      ],
+      "labels": [
+        -100,
+        -100,
+        -100
+      ],
+      "states": [
+        "ignored",
+        "ignored",
+        "ignored"
+      ]
+    },
+    {
+      "line": 3,
+      "length": 6,
+      "attended": 5,
+      "targets": 4,
+      "issues": {
+        "unexpected_target": {
+          "count": 2,
+          "first": 1
+        },
+        "labeled_padding": {
+          "count": 1,
+          "first": 5
+        }
+      },
+      "ids": [
+        1,
+        41,
+        16,
+        87,
+        2,
+        0
+      ],
+      "labels": [
+        -100,
+        41,
+        16,
+        87,
+        2,
+        0
+      ],
+      "states": [
+        "ignored",
+        "error",
+        "error",
+        "target",
+        "target",
+        "error"
+      ]
+    },
+    {
+      "line": 1,
+      "length": 6,
+      "attended": 5,
+      "targets": 2,
+      "issues": {},
+      "ids": [
+        1,
+        41,
+        16,
+        87,
+        2,
+        0
+      ],
+      "labels": [
+        -100,
+        -100,
+        -100,
+        87,
+        2,
+        -100
+      ],
+      "states": [
+        "ignored",
+        "ignored",
+        "ignored",
+        "target",
+        "target",
+        "pad"
+      ]
+    },
+    {
+      "line": 4,
+      "length": 4,
+      "attended": 4,
+      "targets": 2,
+      "issues": {},
+      "ids": [
+        1,
+        53,
+        10,
+        2
+      ],
+      "labels": [
+        -100,
+        -100,
+        10,
+        2
+      ],
+      "states": [
+        "ignored",
+        "ignored",
+        "target",
+        "target"
+      ]
+    }
+  ]
+}

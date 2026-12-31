@@ -1,0 +1,82 @@
+{
+  "schema": "diditsee/1",
+  "source": {
+    "name": "beacon.png",
+    "sha256": "99a98b881ed083b988c0ea97c3f70084e32f86a14a3d246763457a8e887a4b8c",
+    "kind": "image",
+    "times": [
+      0.0
+    ],
+    "width": 640,
+    "height": 360,
+    "duration": 0.0,
+    "fps": null,
+    "timing": "still",
+    "vfr": false
+  },
+  "runs": [
+    {
+      "backend": "transformers",
+      "model": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "question": "What color is the cable car?",
+      "mode": "image",
+      "base": "image",
+      "indices": [
+        0
+      ],
+      "max_edge": 384,
+      "input_size": [
+        384,
+        216
+      ],
+      "requested_frames": null,
+      "runtime": {
+        "python": "3.12.16",
+        "av": "19.1.0",
+        "numpy": "2.4.6",
+        "Pillow": "13.0.0"
+      },
+      "selected": 1,
+      "unique": 1,
+      "repeats": 0,
+      "skipped": 0,
+      "events": [],
+      "covered": 0,
+      "coverage": null,
+      "tokens": 84,
+      "grid": [
+        1,
+        14,
+        24
+      ],
+      "group_size": 1,
+      "padding": 0,
+      "processed_size": [
+        384,
+        224
+      ],
+      "tensor_sha256": "d55a21b8f4a3ad342e572de542ea77eb1a26c0db1fb85c7955e6f86703bd3c63",
+      "tensor_shape": [
+        336,
+        1536
+      ],
+      "dtype": "float32",
+      "prompt_sha256": "666cdd5120ff7408e8b41993a45a9460975d3da739796928b0bba1f71085e211",
+      "prompt_tokens": 105,
+      "prompt": "<|im_start|>user\n<|vision_start|><|image_pad|>×84<|vision_end|>What color is the cable car?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "groups": [],
+      "timestamp_count": 0,
+      "max_error": null,
+      "normalized_bf16_sha256": "660107e19de198fe821424409a2d09852d2ff23e6bf234b3d60c62976a07b24c",
+      "bf16_sha256": "660107e19de198fe821424409a2d09852d2ff23e6bf234b3d60c62976a07b24c",
+      "family": "qwen",
+      "versions": {
+        "transformers": "5.27.1",
+        "torch": "2.14.0+cpu",
+        "torchvision": "0.29.2+cpu"
+      },
+      "clock": null
+    }
+  ]
+}

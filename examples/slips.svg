@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="326" viewBox="0 0 660 326" role="img" aria-label="Reverse the two pages and the first shipment changes from HOLD to CLEARED">
+ <defs>
+ <g id="hold"><rect width="244" height="106" rx="7" fill="#f7f5ed"/><path d="M15 23h27" stroke="#b04625" stroke-width="6"/><text x="53" y="28" font-size="16" fill="#344558">ORDER 6811</text><text x="16" y="81" font-weight="700" font-size="32" fill="#a73f21">HOLD</text></g>
+ <g id="ok"><rect width="244" height="106" rx="7" fill="#f7f5ed"/><path d="M15 23h27" stroke="#09745e" stroke-width="6"/><text x="53" y="28" font-size="16" fill="#344558">ORDER 6812</text><text x="16" y="81" font-weight="700" font-size="32" fill="#09745e">CLEARED</text></g>
+ </defs>
+ <rect width="660" height="326" fill="#141b26"/>
+ <g font-family="system-ui, sans-serif" fill="#63e4bf">
+ <text x="29" y="97" font-size="26">A</text><text x="29" y="249" font-size="26">B</text>
+ <use href="#hold" x="78" y="34"/><use href="#ok" x="355" y="34"/>
+ <use href="#ok" x="78" y="186"/><use href="#hold" x="355" y="186"/>
+ <path d="M78 163h521" stroke="#384353" stroke-dasharray="5 7"/>
+ </g>
+</svg>

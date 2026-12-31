@@ -1,0 +1,238 @@
+{
+  "qwen4": {
+    "model": "Qwen/Qwen4-35B-A3B",
+    "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "transformers": "5.27.1",
+    "processor": "Qwen4VLProcessor",
+    "agent_ids": 281,
+    "tool_delta": 148,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 37,
+    "pdf_ids": 985,
+    "image_slots": 950,
+    "same_ids": true,
+    "changed_tensors": [
+      "pixel_values"
+    ],
+    "prompt_hashes": [
+      "6844a876209407fbc70b13d1baf9754cdd518aa50b084ad3b2401115ab832bc4",
+      "6844a876209407fbc70b13d1baf9754cdd518aa50b084ad3b2401115ab832bc4"
+    ],
+    "pixel_hashes": [
+      "08ed99ecb6eb1e166aa3f30003642bf8b0988530cccafe3c5e64ac386b92b61b",
+      "24e912d09746ed771ffdd2c6b1dad41945754e03670b833eaf7183b5344f39bd"
+    ]
+  },
+  "muse": {
+    "model": "meta-models/Muse-Glimmer-1.5-30B",
+    "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+    "transformers": "5.27.1",
+    "processor": "MuseGlimmerProcessor",
+    "agent_ids": 791,
+    "tool_delta": 513,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 166,
+    "pdf_ids": 1341,
+    "image_slots": 1176,
+    "same_ids": true,
+    "changed_tensors": [
+      "pixel_values"
+    ],
+    "prompt_hashes": [
+      "c74c658d06c967a23745dd3f3c9aa61afa1c27d051e102e826b3fc835b87dabc",
+      "c74c658d06c967a23745dd3f3c9aa61afa1c27d051e102e826b3fc835b87dabc"
+    ],
+    "pixel_hashes": [
+      "6210971bf002ee3035d633f55e9cbfff51cb767713e2b7bdcdbe4eb864f3986e",
+      "14241e4932a37b33dc0221120fdcb6fe535c84ac6a632cdfea4723b8aed7866a"
+    ]
+  },
+  "glm": {
+    "model": "zai-org/GLM-5.4",
+    "revision": "76230bee7e48092fc83695c3eace8090793b94c8",
+    "transformers": "5.27.1",
+    "processor": "Glm5NextProcessor",
+    "agent_ids": 237,
+    "tool_delta": 147,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 26,
+    "pdf_ids": 1301,
+    "image_slots": 1276,
+    "same_ids": true,
+    "changed_tensors": [
+      "pixel_values"
+    ],
+    "prompt_hashes": [
+      "34ce451e8fadf6286f4bf6b3a786e0d8b7b5bea737b0f68eb2f98a2076e2fabf",
+      "34ce451e8fadf6286f4bf6b3a786e0d8b7b5bea737b0f68eb2f98a2076e2fabf"
+    ],
+    "pixel_hashes": [
+      "1baceba35ae95531f706e0174e074617d2ecc88def4008c83abdb729ee586832",
+      "8457eaec44b2ed204dbbb8e48650746e51a1d53bec485fb0694eb241ae01beac"
+    ]
+  },
+  "gemma4": {
+    "model": "google/gemma-4-E2B-it",
+    "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+    "transformers": "5.27.1",
+    "processor": "Gemma4Processor",
+    "agent_ids": 161,
+    "tool_delta": 50,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 23,
+    "pdf_ids": 554,
+    "image_slots": 532,
+    "same_ids": true,
+    "changed_tensors": [
+      "pixel_values"
+    ],
+    "prompt_hashes": [
+      "af24797be947b964a9d85e648b2a4b75314f3d692492f0d6ad68b32758cb0ba3",
+      "af24797be947b964a9d85e648b2a4b75314f3d692492f0d6ad68b32758cb0ba3"
+    ],
+    "pixel_hashes": [
+      "14a3fdc482565e4a4189acfa5ce6eb556d57f340c36235159581d4b1f4dd04b6",
+      "9006c78d0bd390401668f1322bdce2a14ff243aa0e999824c4ee0da2e96d4599"
+    ]
+  },
+  "minicpm": {
+    "model": "openbmb/MiniCPM-V-4.7-1B",
+    "revision": "ad9bf379feb71204c888b22923d63322452407f9",
+    "transformers": "5.27.1",
+    "processor": "MiniCPMV4_7Processor",
+    "agent_ids": 386,
+    "tool_delta": 258,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 26,
+    "pdf_ids": 681,
+    "image_slots": 630,
+    "same_ids": true,
+    "changed_tensors": [
+      "pixel_values"
+    ],
+    "prompt_hashes": [
+      "2610ca5566fc948bd7ad3f86ec8fd63b7e6f7382b1741d99129f518c671e5246",
+      "2610ca5566fc948bd7ad3f86ec8fd63b7e6f7382b1741d99129f518c671e5246"
+    ],
+    "pixel_hashes": [
+      "f027e68d8916d158e7653f913d03f4c8aace19d3964f98a5bbe2822134c39d29",
+      "1578a939b3ffee4737cbe459a524e9f5a352fb7dfb377d6146b3de1062801c35"
+    ]
+  },
+  "lfm3vl": {
+    "model": "LiquidAI/LFM3-VL-2B",
+    "revision": "507bf647f534a8b6a0b1b5bc2a9c54de9fa62095",
+    "transformers": "5.27.1",
+    "processor": "Lfm3VlProcessor",
+    "agent_ids": 169,
+    "tool_delta": 56,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 24,
+    "pdf_ids": 974,
+    "image_slots": 950,
+    "same_ids": true,
+    "changed_tensors": [
+      "pixel_values"
+    ],
+    "prompt_hashes": [
+      "a9f22ed050f9d5edff63f6f893a8be3b04bfa109a4ce43dd47b28077748ff2cd",
+      "a9f22ed050f9d5edff63f6f893a8be3b04bfa109a4ce43dd47b28077748ff2cd"
+    ],
+    "pixel_hashes": [
+      "08ed99ecb6eb1e166aa3f30003642bf8b0988530cccafe3c5e64ac386b92b61b",
+      "24e912d09746ed771ffdd2c6b1dad41945754e03670b833eaf7183b5344f39bd"
+    ]
+  },
+  "docling": {
+    "model": "ibm-granite/granite-docling-v2-2b",
+    "revision": "1188de9c73d1944d15bbd03ea8691fffe9d1ac09",
+    "transformers": "5.27.1",
+    "processor": "GraniteDoclingProcessor",
+    "agent_ids": 83,
+    "tool_delta": 0,
+    "tool_effect": "unchanged",
+    "agent_issues": [
+      "tool_declarations_no_effect",
+      "tool_name_missing"
+    ],
+    "text_ids": 23,
+    "pdf_ids": 6733,
+    "image_slots": 6656,
+    "same_ids": true,
+    "changed_tensors": [
+      "pixel_values"
+    ],
+    "prompt_hashes": [
+      "2895071c183fa27d14912676d33e490bd5f1d47769078eb2331982de37fb4737",
+      "2895071c183fa27d14912676d33e490bd5f1d47769078eb2331982de37fb4737"
+    ],
+    "pixel_hashes": [
+      "e95eb114da573735cc5abfe96669bfe444780af42c86b4f802cfbcd00d0e5094",
+      "04b65e33fd7ac227c805cdb24a7fb402b5f0ccf2d210d72010417bf1ca2426b9"
+    ]
+  },
+  "sico": {
+    "model": "microsoft/Sico-GUI-0.8B",
+    "revision": "47fd0a531fb595765c3aac35f39eda6fa68201db",
+    "transformers": "5.27.1",
+    "processor": "Qwen3VLProcessor",
+    "agent_ids": 382,
+    "tool_delta": 258,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 26,
+    "pdf_ids": 975,
+    "image_slots": 950,
+    "same_ids": true,
+    "changed_tensors": [
+      "pixel_values"
+    ],
+    "prompt_hashes": [
+      "a4625eef445bc8a05489150c4833bb9f808b752e4b585244b81d2362732f6b21",
+      "a4625eef445bc8a05489150c4833bb9f808b752e4b585244b81d2362732f6b21"
+    ],
+    "pixel_hashes": [
+      "08ed99ecb6eb1e166aa3f30003642bf8b0988530cccafe3c5e64ac386b92b61b",
+      "24e912d09746ed771ffdd2c6b1dad41945754e03670b833eaf7183b5344f39bd"
+    ]
+  },
+  "deepseek": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+    "transformers": "5.27.1",
+    "processor": "TokenizersBackend",
+    "agent_ids": 403,
+    "tool_delta": 265,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 44
+  },
+  "granite": {
+    "model": "ibm-granite/granite-4.2-3b",
+    "revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
+    "transformers": "5.27.1",
+    "processor": "TokenizersBackend",
+    "agent_ids": 384,
+    "tool_delta": 260,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 30
+  },
+  "lfm3": {
+    "model": "LiquidAI/LFM3-1.7B",
+    "revision": "7cc1515f8f952461f4b2a4da1ffdeb4df4e4727a",
+    "transformers": "5.27.1",
+    "processor": "TokenizersBackend",
+    "agent_ids": 169,
+    "tool_delta": 56,
+    "tool_effect": "changed",
+    "agent_issues": [],
+    "text_ids": 24
+  }
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DidItSee · Input inspector</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d1117;--panel:#151b25;--edge:#303945;--muted:#a9b9cb;--good:#63e4bf;--warn:#ffb277;--violet:#b0a6ff;--bright:#f2f6ff}
+body{max-width:1180px;padding:0 4% 45px;margin:auto;color:var(--bright);background:var(--bg);font:15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+header,nav,.flex,.legend,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--edge);padding:21px 0;font-size:20px;font-weight:680;letter-spacing:-.04em}
+header b{color:var(--good);font:700 24px monospace}
+header small{margin-left:auto}
+h1,h2,p,h3{margin:0 0 9px}
+h1{font-size:clamp(26px,3.6vw,43px);letter-spacing:-.043em;line-height:1.14}
+h2{font-size:19px;letter-spacing:-.02em}h3{font-size:15px}
+p,small,footer,.legend{color:var(--muted)}
+small,footer,.legend,.tag{font:12px/1.6 ui-monospace,monospace;letter-spacing:.01em}
+#lead{margin:29px 0 23px}
+#summary{color:var(--muted);font-size:16px;max-width:870px}
+section,.stat,details{border-radius:13px;background:var(--panel);padding:18px;border:1px solid var(--edge);margin:13px 0;min-width:0}
+.stat{margin:0;padding:12px 16px}
+.stat strong{font-size:26px;display:block;line-height:1.3;font-weight:620}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:10px;margin:14px 0 19px}
+nav{margin:15px 0}
+button,select,input{font:inherit;max-width:100%;color:var(--bright);background:#1b2431;border:1px solid #3e4d60;border-radius:8px;padding:8px 13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--good)}button[aria-pressed=true]{background:var(--good);color:#0b2525;border-color:transparent;font-weight:650}
+input{cursor:text;min-width:0}
+:focus-visible{outline:2px solid var(--good);outline-offset:3px}
+.tag{display:inline-block;padding:4px 8px;border-radius:5px;background:#21323a;color:var(--good)}
+.warning,.error{background:#422b22;color:var(--warn)}.warning{border-color:#714734}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}
+.pics button{background:#111720;border:1px solid var(--edge);text-align:left;padding:10px}
+img{display:block;object-fit:contain;max-width:100%;margin:auto;border-radius:5px}
+.pics img{height:168px;width:100%;margin:0 auto 7px}
+.pics button:hover{border-color:var(--good)}
+dialog{width:min(750px,93vw);padding:10px;border:1px solid var(--edge);border-radius:12px;background:var(--panel)}
+dialog img{width:100%;max-height:72vh}dialog::backdrop{background:#000b}
+dialog button{margin-top:9px;width:100%}
+pre,.mono{font:13px/1.65 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;max-height:360px;overflow:auto}
+pre{background:#0b1017;border:1px solid #293643;padding:14px;border-radius:10px}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{color:var(--muted);font-weight:520}
+.track{position:relative;overflow:hidden;background:#536c86;height:25px;margin:12px 0;border-radius:6px}
+.track i{position:absolute;top:0;bottom:0;background:var(--violet)}
+.track .cut{background:repeating-linear-gradient(120deg,#ce744c,#ce744c 4px,#9e523b 4px,#9e523b 9px);opacity:.89}
+.legend span:before{content:"";background:var(--c);display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+.strip{gap:4px;max-height:285px;overflow:auto;padding:5px 3px}
+.strip span{display:inline-flex;flex-direction:column;align-items:center;min-width:48px;font:14px/1.7 monospace;border-radius:6px;padding:4px}
+.strip small{font-size:10px;color:inherit}
+.ignored{color:var(--muted);background:#273143}.target{background:#17463e;color:var(--good)}.pad{background:#0c0e15;color:#99a3b2}
+mark{color:#171c22;background:#ffd993;border-radius:3px}
+footer{padding-top:12px}
+@media(max-width:560px){body{font-size:14px}section,details{padding:12px}td,th{padding:8px 3px;font-size:12px}.stats{grid-template-columns:1fr 1fr}.stat{padding:11px}.stat strong{font-size:23px}header small{font-size:10px}.pics{grid-template-columns:1fr 1fr}.pics img{height:90px}.pics button{padding:5px;font-size:12px}button{font-size:13px}}
+</style>
+<header><b>◉</b> DidItSee <small id="kind"></small></header>
+<main>
+<div id="lead"><h1 id="title"></h1><div id="summary"></div></div>
+<div class="stats" id="stats"></div><nav id="nav" aria-label="Report options"></nav>
+<div id="body" aria-live="polite"></div>
+</main>
+<dialog id="zoom"><img alt="Enlarged source preview"><button>Close preview</button></dialog>
+<footer>DidItSee 0.3 · Local report · Treat prompts, IDs and images as private.</footer>
+<script type="application/json" id="data">{"schema":"diditsee/comparison/1","runs":[{"schema":"diditsee/context/1","model":"ibm-granite/granite-docling-v2-2b","revision":"1188de9c73d1944d15bbd03ea8691fffe9d1ac09","ids":[100264,9125,100265,38195,14389,2015,29460,13,15037,8101,264,9889,2457,13,100257,198,100264,882,100265,23956,44854,374,389,3412,30,100257,198,100264,78191,100265,100257,198,100264,14506,100265,4531,220,2614,806,25,18001,13,9925,1002,16335,26418,1603,653,10853,13,578,12588,18496,374,304,279,10411,4857,13,2360,90114,374,2561,13,100257,198,100264,882,100265,9370,5730,553,279,5597,304,264,11914,13,100257,198,100264,78191,100265],"prompt_sha256":"c39ed5b46ef68d65f25c7a1d1444ad47cef9fe4c22483b2cddfaa2b97ad81035","text":"\u003c|start_of_role|>system\u003c|end_of_role|>Always retain order IDs. Never guess a delivery date.\u003c|end_of_text|>\n\u003c|start_of_role|>user\u003c|end_of_role|>Which shipment is on hold?\u003c|end_of_text|>\n\u003c|start_of_role|>assistant\u003c|end_of_role|>\u003c|end_of_text|>\n\u003c|start_of_role|>tool\u003c|end_of_role|>Order 6811: HOLD. Inspect outer seal before unloading. The receiving desk is in the north building. No ETA is available.\u003c|end_of_text|>\n\u003c|start_of_role|>user\u003c|end_of_role|>Summarize the decision in a sentence.\u003c|end_of_text|>\n\u003c|start_of_role|>assistant\u003c|end_of_role|>","kept":"\u003c|start_of_role|>system\u003c|end_of_role|>Always retain order IDs. Never guess a delivery date.\u003c|end_of_text|>\n\u003c|start_of_role|>user\u003c|end_of_role|>Which shipment is on hold?\u003c|end_of_text|>\n\u003c|start_of_role|>assistant\u003c|end_of_role|>\u003c|end_of_text|>\n\u003c|start_of_role|>tool\u003c|end_of_role|>Order 6811: HOLD. Inspect outer seal before unloading. The receiving desk is in the north building. No ETA is available.\u003c|end_of_text|>\n\u003c|start_of_role|>user\u003c|end_of_role|>Summarize the decision in a sentence.\u003c|end_of_text|>\n\u003c|start_of_role|>assistant\u003c|end_of_role|>","context":null,"reserve":0,"truncate":"right","length":83,"window":[0,83],"visual":0,"lost":0,"spans":[],"anchors":[],"tensors":{"attention_mask":{"dtype":"int64","shape":[1,83],"sha256":"6df68ecc4a16f67e1eae6adf83c15ba1e66267a9db673702fca1966c73261a93"}},"issues":["tool_declarations_no_effect","tool_name_missing"],"media":[],"roles":["system","user","assistant","tool","user"],"tools":[{"name":"lookup_shipment","present":false,"kept":false}],"processor":"GraniteDoclingProcessor","transformers":"5.27.1","generation_prompt":true,"tool_effect":"unchanged","tool_delta":0}],"diff":null}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent);
+const fmt=n=>n.toLocaleString("en-US"), human=s=>s.replaceAll("_"," ");
+function add(parent,tag,text,cls){
+ const node=document.createElement(tag);
+ if(text!=null) node.textContent=text;
+ if(cls) node.className=cls;
+ parent.append(node);return node;
+}
+function title(k,t,s){$("kind").textContent=k;$("title").textContent=t;$("summary").textContent=s}
+function stats(rows){
+ $("stats").replaceChildren();
+ for(const [k,v] of rows){const card=add($("stats"),"div",null,"stat");add(card,"small",k);add(card,"strong",v)}
+}
+function block(name){const node=add($("body"),"section");add(node,"h2",name);return node}
+function btn(p,text,fn){const b=add(p,"button",text);b.onclick=fn;return b}
+function tag(p,text,warn=false){return add(p,"span",text,warn?"tag warning":"tag")}
+function table(p,headers,rows){
+ const t=add(p,"table"),head=add(t,"tr");
+ for(const k of headers) add(head,"th",k);
+ for(const row of rows){const tr=add(t,"tr");for(const x of row)add(tr,"td",x)}
+}
+function legend(p,items){
+ const l=add(p,"div",null,"legend");
+ for(const [label,c] of items)add(l,"span",label).style.setProperty("--c",c)
+}
+const dialog=$("zoom");dialog.querySelector("button").onclick=()=>dialog.close();
+function toggle(group,selected){
+ for(const child of group.querySelectorAll("button"))child.setAttribute("aria-pressed",String(child===selected))
+}
+function context(){
+ const d=data.diff;
+ const changed=d&&!d.same_inputs;
+ let headline="Inspect the encoded request";
+ let note="Review the actual token stream and the fingerprints of the tensors returned by the processor.";
+ if(d){
+   headline=d.same_ids?(changed?"Same token IDs, different tensors":"The captured inputs match"):"The prompt IDs diverge at index "+fmt(d.first);
+   note=(d.media_order?"The same images appear in a different order. ":"")+(d.tensors.length?"Changed tensors include "+d.tensors.join(", ")+". ":"")+
+   (d.same_model?"A shared prefix measures ID overlap. It does not establish a cache hit.":"Model identities differ. Compare ID meanings only with a shared vocabulary.");
+ }
+ title(d?"INPUT COMPARISON":"CONTEXT TRACE",headline,note);
+ function render(i){
+   const r=data.runs[i], [start,end]=r.window, body=$("body");body.replaceChildren();
+   stats([["Prompt IDs",fmt(r.length)],["Image slots",fmt(r.visual)],["Kept in window",fmt(end-start)],d?["Shared prefix",fmt(d.prefix)]:["Flags",r.issues.length]]);
+   const head=block(r.model);
+   add(head,"small",[r.processor,r.revision?.slice(0,10),r.transformers&&"Transformers "+r.transformers].filter(Boolean).join("  /  "));
+   const warnings=add(head,"div",null,"flex");warnings.style.marginTop="8px";
+   for(const x of r.issues)tag(warnings,human(x),true);
+   if("answer" in r){add(head,"h3","Greedy response");add(head,"pre",r.answer||"(empty)")}
+   if(r.media.length){
+     const page=block("Source order");
+     add(page,"p","Previews follow the request. Use the tensor fingerprints below to check changes after preprocessing.");
+     const row=add(page,"div",null,"pics");
+     r.media.forEach((m,j)=>{
+       const item=add(row,m.preview?"button":"div");
+       if(m.preview){
+         const im=add(item,"img");im.alt=m.name;im.src="data:image/jpeg;base64,"+m.preview;
+         item.onclick=()=>{dialog.querySelector("img").src=im.src;dialog.showModal()};
+       }
+       add(item,"b",(j+1)+"  ·  "+m.name);
+       add(item,"div",m.width+" × "+m.height+"  /  "+m.sha256.slice(0,8),"mono");
+     });
+   }
+   const budget=block(r.context?"Simulated context window":"Token layout");
+   if(r.context)add(budget,"p",fmt(r.context)+" slots, "+fmt(r.reserve)+" reserved for generation. Discard from the "+r.truncate+". This simulation never modifies the model input.");
+   add(budget,"small","Kept indices ["+start+", "+end+") · "+fmt(r.lost)+" image slots outside the window");
+   const bar=add(budget,"div",null,"track");
+   function segment(a,b,cls){const e=add(bar,"i",null,cls);e.style.left=100*a/r.length+"%";e.style.width=100*(b-a)/r.length+"%";e.title="["+a+", "+b+")"}
+   for(const [a,b] of r.spans)segment(a,b);
+   if(start)segment(0,start,"cut");if(end<r.length)segment(end,r.length,"cut");
+   legend(budget,[["Text and control IDs","#536c86"],["Image placeholders","var(--violet)"],["Discarded","#ce744c"]]);
+   if(r.anchors.length)table(budget,["Required text","Window"],r.anchors.map(a=>[a.text,a.status]));
+   if(r.tools.length){
+     const t=block("Tools and history");
+     add(t,"p",r.roles.join(" → "));
+     add(t,"p","Prompt IDs when declarations are removed — "+r.tool_effect+(r.tool_delta==null?"":". Net cost with tools "+r.tool_delta+" IDs."));
+     table(t,["Name","In full prompt","In window"],r.tools.map(x=>[x.name,x.present?"Found":"Absent",x.kept?"Found":"Absent"]));
+     add(t,"small","A name can also appear in message history. Literal matches alone do not verify tool support.");
+   }
+   const input=block("Decoded prompt");
+   const controls=add(input,"div",null,"flex");
+   const pre=add(input,"pre");
+   let value="";
+   function show(b,v){toggle(controls,b);value=v;draw()}
+   function draw(){
+     pre.replaceChildren();
+     const query=search.value;
+     if(!query){pre.textContent=value;return}
+     const pos=value.indexOf(query);
+     if(pos<0){pre.textContent=value;return}
+     pre.append(value.slice(0,pos));const mark=add(pre,"mark",query);pre.append(value.slice(pos+query.length));
+     pre.scrollTop=Math.max(0,mark.offsetTop-pre.offsetTop-25);
+   }
+   const full=btn(controls,"Full",()=>show(full,r.text));
+   const kept=btn(controls,"Kept",()=>show(kept,r.kept));
+   const ids=btn(controls,"Token IDs",()=>show(ids,r.ids.join(" ")));
+   const search=add(controls,"input");search.type="search";search.placeholder="Find exact text";search.setAttribute("aria-label","Find exact text");search.oninput=draw;
+   show(full,r.text);
+   if(d&&!d.same_ids){
+     const focus=block("First different token");
+     table(focus,["Run","Index","Previous IDs","Next IDs"],data.runs.map((v,j)=>["AB"[j],d.first,v.ids.slice(Math.max(0,d.first-4),d.first).join(" "),v.ids.slice(d.first,d.first+4).join(" ")||"End"]));
+   }
+   const t=block("Input fingerprints");
+   table(t,["Input","Shape","Type","SHA-256 prefix"],[["input_ids",r.length,"ID",r.prompt_sha256.slice(0,12)],...Object.entries(r.tensors).map(([k,v])=>[k+(d?.tensors.includes(k)?" Δ":""),v.shape.join(" × "),v.dtype,v.sha256.slice(0,12)])]);
+   add(t,"small","Δ indicates a difference in shape, dtype or bytes. Previews are downsampled.");
+ }
+ if(d){
+   const nav=$("nav");
+   data.runs.forEach((r,i)=>{const b=btn(nav,"Run "+"AB"[i],()=>{toggle(nav,b);render(i)})});
+   toggle(nav,nav.firstChild);
+ }
+ render(0);
+}
+function training(){
+ title("TRAINING LABELS",fmt(data.failed)+" of "+fmt(data.rows)+" rows flagged",
+ "Only labels with a preceding, attended position contribute to the usable target count. Check the actual loss reduction in your trainer.");
+ stats([["Rows checked",fmt(data.rows)],["Flagged",fmt(data.failed)],["Attended IDs",fmt(data.attended)],["Usable targets",fmt(data.targets)]]);
+ const nav=$("nav"),pick=add(nav,"select");pick.setAttribute("aria-label","Filter examples");
+ for(const [name,count] of [["all",data.rows],...Object.entries(data.counts)])add(pick,"option",human(name)+" ("+count+")").value=name;
+ add(nav,"small","Up to "+data.examples.length+" saved examples · flags first · first 512 IDs");
+ function draw(){
+   $("body").replaceChildren();
+   const rows=data.examples.filter(r=>pick.value==="all"||r.issues[pick.value]);
+   if(!rows.length)add($("body"),"p","No saved example for this issue. Raise --limit to include more rows.");
+   for(const r of rows){
+     const group=block("Line "+r.line+"  ·  "+r.targets+" / "+r.length+" targets");
+     const flags=add(group,"div",null,"flex");
+     if(!Object.keys(r.issues).length)tag(flags,"No flags");
+     for(const [key,o] of Object.entries(r.issues))tag(flags,human(key)+(key==="no_usable_targets"?"":" ×"+o.count+" · first at "+o.first),true);
+     const strip=add(group,"div",null,"strip");
+     r.ids.forEach((id,i)=>{
+       const token=add(strip,"span",null,r.states[i]);
+       add(token,"small","#"+i);add(token,"b",id);add(token,"small",r.labels[i]);
+     });
+     legend(group,[["Ignored","#647693"],["Usable target","var(--good)"],["Flagged","var(--warn)"],["Padding","#080a0c"]]);
+     add(group,"small","Each cell shows index, input ID and label.");
+   }
+ }
+ pick.onchange=draw;draw()
+}
+if(data.schema==="diditsee/training/1")training();else context();
+</script></html>

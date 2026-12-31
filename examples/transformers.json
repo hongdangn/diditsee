@@ -1,0 +1,468 @@
+{
+  "schema": "diditsee/1",
+  "source": {
+    "name": "summit.mp4",
+    "sha256": "faa78722f87a83acf49ec9dcc501eb03d0d10db8296facc920be6c39096ee1e0",
+    "kind": "video",
+    "times": [
+      0.0,
+      0.041666667,
+      0.083333333,
+      0.125,
+      0.166666667,
+      0.208333333,
+      0.25,
+      0.291666667,
+      0.333333333,
+      0.375,
+      0.416666667,
+      0.458333333,
+      0.5,
+      0.541666667,
+      0.583333333,
+      0.625,
+      0.666666667,
+      0.708333333,
+      0.75,
+      0.791666667,
+      0.833333333,
+      0.875,
+      0.916666667,
+      0.958333333,
+      1.0,
+      1.041666667,
+      1.083333333,
+      1.125,
+      1.166666667,
+      1.208333333,
+      1.25,
+      1.291666667,
+      1.333333333,
+      1.375,
+      1.416666667,
+      1.458333333,
+      1.5,
+      1.541666667,
+      1.583333333,
+      1.625,
+      1.666666667,
+      1.708333333,
+      1.75,
+      1.791666667,
+      1.833333333,
+      1.875,
+      1.916666667,
+      1.958333333,
+      2.0,
+      2.041666667,
+      2.083333333,
+      2.125,
+      2.166666667,
+      2.208333333,
+      2.25,
+      2.291666667,
+      2.333333333,
+      2.375,
+      2.416666667,
+      2.458333333,
+      2.5,
+      2.541666667,
+      2.583333333,
+      2.625,
+      2.666666667,
+      2.708333333,
+      2.75,
+      2.791666667,
+      2.833333333,
+      2.875,
+      2.916666667,
+      2.958333333,
+      3.0,
+      3.041666667,
+      3.083333333,
+      3.125,
+      3.166666667,
+      3.208333333,
+      3.25,
+      3.291666667,
+      3.333333333,
+      3.375,
+      3.416666667,
+      3.458333333,
+      3.5,
+      3.541666667,
+      3.583333333,
+      3.625,
+      3.666666667,
+      3.708333333,
+      3.75,
+      3.791666667,
+      3.833333333,
+      3.875,
+      3.916666667,
+      3.958333333,
+      4.0,
+      4.041666667,
+      4.083333333,
+      4.125,
+      4.166666667,
+      4.208333333,
+      4.25,
+      4.291666667,
+      4.333333333,
+      4.375,
+      4.416666667,
+      4.458333333,
+      4.5,
+      4.541666667,
+      4.583333333,
+      4.625,
+      4.666666667,
+      4.708333333,
+      4.75,
+      4.791666667,
+      4.833333333,
+      4.875,
+      4.916666667,
+      4.958333333,
+      5.0,
+      5.041666667,
+      5.083333333,
+      5.125,
+      5.166666667,
+      5.208333333,
+      5.25,
+      5.291666667,
+      5.333333333,
+      5.375,
+      5.416666667,
+      5.458333333,
+      5.5,
+      5.541666667,
+      5.583333333,
+      5.625,
+      5.666666667,
+      5.708333333,
+      5.75,
+      5.791666667,
+      5.833333333,
+      5.875,
+      5.916666667,
+      5.958333333,
+      6.0,
+      6.041666667,
+      6.083333333,
+      6.125,
+      6.166666667,
+      6.208333333,
+      6.25,
+      6.291666667,
+      6.333333333,
+      6.375,
+      6.416666667,
+      6.458333333,
+      6.5,
+      6.541666667,
+      6.583333333,
+      6.625,
+      6.666666667,
+      6.708333333,
+      6.75,
+      6.791666667,
+      6.833333333,
+      6.875,
+      6.916666667,
+      6.958333333,
+      7.0,
+      7.041666667,
+      7.083333333,
+      7.125,
+      7.166666667,
+      7.208333333,
+      7.25,
+      7.291666667,
+      7.333333333,
+      7.375,
+      7.416666667,
+      7.458333333,
+      7.5,
+      7.541666667,
+      7.583333333,
+      7.625,
+      7.666666667,
+      7.708333333,
+      7.75,
+      7.791666667,
+      7.833333333,
+      7.875,
+      7.916666667,
+      7.958333333
+    ],
+    "width": 640,
+    "height": 360,
+    "duration": 7.999999999666667,
+    "fps": 24.0,
+    "timing": "pts",
+    "vfr": false
+  },
+  "runs": [
+    {
+      "backend": "transformers",
+      "model": "Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "question": "What color does the beacon above the cable car flash? If it stays dark, answer OFF.",
+      "mode": "native",
+      "base": "native",
+      "indices": [
+        0,
+        27,
+        55,
+        82,
+        109,
+        136,
+        164,
+        191
+      ],
+      "max_edge": 384,
+      "input_size": [
+        384,
+        216
+      ],
+      "requested_frames": 8,
+      "runtime": {
+        "python": "3.12.16",
+        "av": "19.1.0",
+        "numpy": "2.5.5",
+        "Pillow": "13.0.0"
+      },
+      "selected": 8,
+      "unique": 8,
+      "repeats": 0,
+      "skipped": 184,
+      "events": [
+        {
+          "label": "Beacon flashes",
+          "start": 3.875,
+          "end": 4.125,
+          "available": 6,
+          "hits": [],
+          "covered": false
+        }
+      ],
+      "covered": 0,
+      "coverage": 0.0,
+      "tokens": 336,
+      "grid": [
+        4,
+        14,
+        24
+      ],
+      "group_size": 2,
+      "padding": 0,
+      "processed_size": [
+        384,
+        224
+      ],
+      "tensor_sha256": "dd5ce48b55b192f215940fe2c27f6e80380ee216fcce35bc820f131817f25ed4",
+      "tensor_shape": [
+        1344,
+        1536
+      ],
+      "dtype": "float32",
+      "prompt_sha256": "7ee7fb7ea44ad9b198f5ffe9ce1be38f78564832bb72c12f7e671dbb11554a40",
+      "prompt_tokens": 399,
+      "prompt": "<|im_start|>user\n<0.6 seconds><|vision_start|><|video_pad|>×84<|vision_end|><2.9 seconds><|vision_start|><|video_pad|>×84<|vision_end|><5.1 seconds><|vision_start|><|video_pad|>×84<|vision_end|><7.4 seconds><|vision_start|><|video_pad|>×84<|vision_end|>What color does the beacon above the cable car flash? If it stays dark, answer OFF.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "groups": [
+        {
+          "indices": [
+            0,
+            27
+          ],
+          "pts": 0.5625,
+          "timestamp": 0.6,
+          "error": 0.03749999999999998
+        },
+        {
+          "indices": [
+            55,
+            82
+          ],
+          "pts": 2.854166667,
+          "timestamp": 2.9,
+          "error": 0.04583333300000003
+        },
+        {
+          "indices": [
+            109,
+            136
+          ],
+          "pts": 5.104166667,
+          "timestamp": 5.1,
+          "error": 0.004166667000000679
+        },
+        {
+          "indices": [
+            164,
+            191
+          ],
+          "pts": 7.395833333,
+          "timestamp": 7.4,
+          "error": 0.004166667000000679
+        }
+      ],
+      "timestamp_count": 4,
+      "max_error": 0.04583333300000003,
+      "bf16_sha256": "3c44bd12c672ed645cfcb702cc8a751c0dfcef8e1d4f6beb242ef61babbf1022",
+      "versions": {
+        "transformers": "5.5.4",
+        "torch": "2.9.1+cpu",
+        "torchvision": "0.24.1+cpu"
+      },
+      "clock": "index / fps",
+      "answer": "OFF",
+      "generation": {
+        "device": "cpu",
+        "max_new_tokens": 24,
+        "do_sample": false
+      }
+    },
+    {
+      "backend": "transformers",
+      "model": "Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "question": "What color does the beacon above the cable car flash? If it stays dark, answer OFF.",
+      "mode": "cover",
+      "base": "native",
+      "indices": [
+        0,
+        27,
+        55,
+        82,
+        98,
+        136,
+        164,
+        191
+      ],
+      "max_edge": 384,
+      "input_size": [
+        384,
+        216
+      ],
+      "requested_frames": 8,
+      "runtime": {
+        "python": "3.12.16",
+        "av": "19.1.0",
+        "numpy": "2.5.5",
+        "Pillow": "13.0.0"
+      },
+      "selected": 8,
+      "unique": 8,
+      "repeats": 0,
+      "skipped": 184,
+      "events": [
+        {
+          "label": "Beacon flashes",
+          "start": 3.875,
+          "end": 4.125,
+          "available": 6,
+          "hits": [
+            98
+          ],
+          "covered": true
+        }
+      ],
+      "covered": 1,
+      "coverage": 1.0,
+      "tokens": 336,
+      "grid": [
+        4,
+        14,
+        24
+      ],
+      "group_size": 2,
+      "padding": 0,
+      "processed_size": [
+        384,
+        224
+      ],
+      "tensor_sha256": "3c2c9ade3a3d596c2c2e7f86723dce9edb95b8237b0bcf55bf1f629515edd7d4",
+      "tensor_shape": [
+        1344,
+        1536
+      ],
+      "dtype": "float32",
+      "prompt_sha256": "1ee443e4f3934d206821ffae005e8c378f1efcda5c8be4959b7edb602a4e5fe5",
+      "prompt_tokens": 399,
+      "prompt": "<|im_start|>user\n<0.6 seconds><|vision_start|><|video_pad|>×84<|vision_end|><2.9 seconds><|vision_start|><|video_pad|>×84<|vision_end|><4.9 seconds><|vision_start|><|video_pad|>×84<|vision_end|><7.4 seconds><|vision_start|><|video_pad|>×84<|vision_end|>What color does the beacon above the cable car flash? If it stays dark, answer OFF.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "groups": [
+        {
+          "indices": [
+            0,
+            27
+          ],
+          "pts": 0.5625,
+          "timestamp": 0.6,
+          "error": 0.03749999999999998
+        },
+        {
+          "indices": [
+            55,
+            82
+          ],
+          "pts": 2.854166667,
+          "timestamp": 2.9,
+          "error": 0.04583333300000003
+        },
+        {
+          "indices": [
+            98,
+            136
+          ],
+          "pts": 4.875,
+          "timestamp": 4.9,
+          "error": 0.025000000000000355
+        },
+        {
+          "indices": [
+            164,
+            191
+          ],
+          "pts": 7.395833333,
+          "timestamp": 7.4,
+          "error": 0.004166667000000679
+        }
+      ],
+      "timestamp_count": 4,
+      "max_error": 0.04583333300000003,
+      "bf16_sha256": "8fe753942029094febfda9761700e9ec8bcfff5ee38925d0e09a8d7e18b125e7",
+      "versions": {
+        "transformers": "5.5.4",
+        "torch": "2.9.1+cpu",
+        "torchvision": "0.24.1+cpu"
+      },
+      "clock": "index / fps",
+      "answer": "OFF",
+      "generation": {
+        "device": "cpu",
+        "max_new_tokens": 24,
+        "do_sample": false
+      }
+    }
+  ],
+  "diff": {
+    "only_a": [
+      109
+    ],
+    "only_b": [
+      98
+    ],
+    "jaccard": 0.7777777777777778,
+    "same_order": false,
+    "same_evidence": true,
+    "tensor_sha256": false,
+    "bf16_sha256": false,
+    "prompt_sha256": false,
+    "grid": true,
+    "answer": true
+  }
+}
