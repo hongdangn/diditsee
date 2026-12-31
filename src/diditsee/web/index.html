@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DidItSee · Frame inspector</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="32" height="29" viewBox="0 0 36 32" fill="none" aria-hidden="true">
+<path d="M9 3H5Q2 3 2 6V10 M27 3H31Q34 3 34 6V10 M2 22V26Q2 29 5 29H9 M34 22V26Q34 29 31 29H27" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M4 16Q18 -2 32 16Q18 34 4 16" fill="currentColor"/><circle cx="18" cy="16" r="6" fill="#0b1017"/><circle cx="19.8" cy="14.4" r="2.7" fill="currentColor"/></svg>DidItSee</div>
+<i class="separator"></i><span id="file"></span><span class="fill"></span>
+<button id="download"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Export JSON</button>
+</div></header>
+<main class="wrap">
+<noscript>This self-contained report needs JavaScript enabled in your browser.</noscript>
+<div class="heading"><div><h1 id="title">Frame inspector</h1><div id="subtitle"></div></div><div id="modes" class="seg"></div></div>
+<div id="warnings" hidden></div>
+<div class="layout">
+<div class="work">
+<section class="stage panel">
+<div class="pair">
+<article><div class="cap"><span>Source</span><code id="sourceSize"></code></div>
+<div class="picture"><img id="left" alt="Original source frame"><span id="leftTag"></span><b id="leftEmpty" hidden></b></div></article>
+<article><div class="cap"><span id="rightTitle">Nearest sample</span><code id="inputSize"></code></div>
+<div class="picture"><img id="right" alt="Closest sampled frame"><span id="rightTag"></span><b id="rightEmpty" hidden></b></div></article>
+</div>
+<div id="transport">
+<div class="controls">
+<button id="prev" title="Previous frame (←)" aria-label="Previous frame">❮</button>
+<button id="play" aria-label="Play" title="Play or pause (Space)"></button>
+<button id="next" title="Next frame (→)" aria-label="Next frame">❯</button>
+<code id="clock"></code><code id="total"></code>
+<span class="fill"></span><span id="distance"></span>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+</div>
+<div class="scrub">
+<div id="ruler"></div><div id="rail"><div id="marks"></div><div id="cursor"></div></div>
+<input type="range" id="seek" min="0" step="any" aria-label="Source timeline in seconds"></div>
+<div class="legend"><span class="tick">Sampled</span><span id="evkey" class="band">Evidence</span><span class="fill"></span><span id="density"></span></div>
+</div>
+</section>
+</div>
+<aside class="panel">
+<div class="cap"><span>Run summary</span><small id="backend"></small></div>
+<div id="stats"></div>
+<div id="eventsBox"><div class="cap"><span>Evidence</span><small id="hitCount"></small></div><div id="events"></div><button id="addEvent">+ Check another event</button></div>
+<div id="answerBox"><div class="cap">Model answer</div><p id="answer"></p></div>
+</aside>
+</div>
+<section class="panel bottom">
+<nav id="tabs" aria-label="Inspector views"></nav>
+<div id="frames">
+<div class="row"><div id="filters" class="seg"></div><span class="fill"></span><small id="frameCount"></small></div>
+<div id="strip"></div>
+<div id="pagination" hidden><button id="back">Previous</button><small id="page"></small><button id="more">Next</button></div>
+</div>
+<div id="details" hidden></div>
+</section>
+<footer><span>DidItSee 0.2 · Offline report</span><span id="help">Space to play &nbsp; · &nbsp; ← → step &nbsp; · &nbsp; A / B switch runs</span></footer>
+</main>
+<dialog id="zoom"><div class="cap"><span id="zoomLabel"></span><button id="close">Close</button></div><img id="big" alt="Enlarged frame preview"></dialog>
+<!--DATA-->
+<script>/*SCRIPT*/</script>
+</body>
+</html>
