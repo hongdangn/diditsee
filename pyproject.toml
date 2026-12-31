@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diditsee"
+version = "0.3.0"
+description = "Inspect LLM and VLM inputs, compare chat and document tensors, and audit training labels."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "DidItSee contributors" }]
+keywords = ["llm", "training", "pdf", "video", "vlm", "multimodal", "debugger", "qwen", "evaluation", "internvl", "smolvlm", "llava", "florence"]
+dependencies = ["av>=14,<20", "Pillow>=10.2,<14", "numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+pdf = ["pypdfium2>=5.0,<6"]
+qwen4 = ["xgrammar==0.2.9", "tiktoken>=0.12", "blobfile>=3"]
+hf = ["transformers==5.27.1", "torch>=2.8", "torchvision>=0.23", "num2words>=0.5.14,<0.6"]
+dev = ["pytest>=8,<10", "ruff>=0.12", "build>=1.2"]
+browser = ["playwright>=1.50"]
+
+[project.scripts]
+diditsee = "diditsee.cli:main"
+
+[tool.setuptools.package-data]
+diditsee = ["web/*.html", "web/*.css", "web/*.js", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["multivlm: local multi-family processor and weight tests", "browser: Chromium user journey", "hf: real local model processor", "inference: local model generation", "vllm: requires a compatible vLLM runtime"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
