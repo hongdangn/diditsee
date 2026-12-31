@@ -38,13 +38,10 @@ This diagnostic measures response sensitivity to erasing the entire input. It do
 
 ## InternVL video size
 
-**Reproduced with OpenGVLab/InternVL3_5-1B-HF at revision `9191dbcc` and Transformers 5.5.4.** In the unmodified path, the [video processor](https://huggingface.co/OpenGVLab/InternVL3_5-1B-HF/blob/9191dbccf312b537016f041b25d61c72e7c5c9f3/video_preprocessor_config.json) produced 384 × 384 frames. The [vision config](https://huggingface.co/OpenGVLab/InternVL3_5-1B-HF/blob/9191dbccf312b537016f041b25d61c72e7c5c9f3/config.json) uses 14-pixel patches, a 448 × 448 input and a downsample ratio of 0.5.
-
-384 pixels yield 27 whole patches per axis. The pixel-shuffle reshape failed on this odd grid with `RuntimeError: shape '[3, 27, 13, 2048]' is invalid for input of size 2239488`. At 448 pixels, the 32 × 32 grid reduces to 16 × 16, matching 256 prompt positions per frame.
+For OpenGVLab/InternVL3_5-1B-HF at revision `9191dbcc` with Transformers 5.5.4, the compatible video size is 448 × 448 pixels. Each frame maps to 256 prompt positions.
 
 - The built-in inspection path detects the 384 video / 448 image / 256 positions combination. It sets video resize to 448 × 448 and leaves the video normalization intact. The CLI and HTML identify the change.
 - `inspect_batch` preserves the supplied batch, including a 384 × 384 layout, and warns on this combination. It never repairs an already constructed batch.
-- `python examples/internvl_repro.py` tries the original and adjusted sizes on the same red frames. It uses one loaded model. A future release or different checkpoint may behave differently.
 
 ## Time and tiling
 

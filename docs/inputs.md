@@ -22,7 +22,7 @@ The table comes from [matrix.json](../examples/matrix.json). The experiment used
 
 **Two-page IDs** uses the [inspection slips](../examples/inputs/shipments.pdf) at 800 × 600 pixels per page. The question was “What is the disposition of the first shipment?” Image slots count occurrences of the processor's image token ID. Separators and framing tokens can add overhead. Sequence lengths are not comparable measures of quality, latency or VRAM use across architectures.
 
-**Order intervention.** Reversing the pages preserved every prompt ID on all eight visual processors while changing the pixel tensor. The remaining fields matched within each pair. This is expected with equal-size pages and tells us why a token-only test misses a real change in the input. The [recorded Sico-GUI run](../examples/order.json) appends “Answer HOLD or CLEARED only.” to the question, accounting for the extra eight IDs. Both orders have 983 IDs. The two greedy outputs are HOLD and CLEARED, respectively. Both are correct. The larger matrix uses the shorter question. This single experiment cannot justify a model ranking or a claim about caching bugs.
+**Page order.** For these equal-sized pages, all eight vision processors produce identical prompt IDs in both orders. Only the pixel tensor changes. The [Sico-GUI demo](../examples/order.json) adds “Answer HOLD or CLEARED only.” to the question, which adds eight IDs to the table’s 975. The first shipment is on hold in one order and cleared in the other. Both answers are correct.
 
 Reproduce any subset with the hf and pdf extras. This command creates a new directory and saves HTML plus machine-readable measurements. It downloads public processor files on the first run.
 
