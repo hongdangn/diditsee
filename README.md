@@ -2,13 +2,13 @@
 
 **Inspect what reaches your LLM or VLM.** Compare the actual prompt IDs and input tensors. Find lost tool results, swapped pages, empty training targets and missed video evidence.
 
-[Offline gallery](examples/index.html) · [Tested checkpoints](docs/inputs.md) · [Ecosystem survey](docs/ecosystem.md) · [Verification](docs/verification.md) · [Contributing](CONTRIBUTING.md)
+[Offline gallery](examples/index.html) · [Tested checkpoints](docs/inputs.md) · [Verification](docs/verification.md) · [Contributing](CONTRIBUTING.md)
 
 ![Order 6811 is on hold and order 6812 is cleared. Reverse the two page inputs and the first order changes.](examples/slips.svg)
 
-**Same 983 prompt IDs. Two different correct answers.** We asked Microsoft Sico-GUI-0.8B for the disposition of the first shipment in a two-page PDF. We reversed the pages and asked again. The answer changed from **HOLD** to **CLEARED**. Only `pixel_values` changed among the processor outputs. A token-only regression test would have missed it.
+**Same 983 prompt IDs. Two different correct answers.** In the [two-page PDF demo](examples/order.html), Microsoft Sico-GUI-0.8B answers **HOLD** or **CLEARED** depending on which shipment appears first. Reversing the pages changes only `pixel_values` in the processor output.
 
-Open the [recorded comparison](examples/order.html) or inspect its [JSON](examples/order.json). The same ID-preserving page swap occurred on all eight new vision processors. This is expected behavior for these same-sized pages. It demonstrates why media order belongs in input checks. See the [measurements and scope](docs/inputs.md).
+[View the JSON](examples/order.json) · [Compare processor results](docs/inputs.md)
 
 ## Start in under a minute
 

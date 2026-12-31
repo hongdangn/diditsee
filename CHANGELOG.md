@@ -5,7 +5,7 @@
 - Added request traces, context and tool checks, ordered local media, PDF page selection, first-difference reports and CI gates. Added generic tensor capture and post-collation supervision audits.
 - Added 11 pinned aliases, eight still-image reconstruction paths including Sico-GUI through the Qwen layout, and an opt-in Qwen4 encoder. Preserved all six original aliases and saved reports.
 - Updated the HF extra to Transformers 5.27.1 and tested the optional vLLM processor with 0.36.0. The new normalized-bf16 comparison accounts for Qwen's deferred normalization while retaining raw differences.
-- Added a reproducible two-page order experiment, an eleven-checkpoint study, tool and label demos, a source-linked ecosystem survey, and CPU verification notes.
+- Added a reproducible two-page order experiment, an eleven-checkpoint study, tool and label demos, and CPU verification notes.
 
 ## 0.2.0
 
