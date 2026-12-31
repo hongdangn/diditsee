@@ -1,0 +1,52 @@
+name: Test DidItSee
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install ".[dev,pdf]"
+      - run: ruff check src tests examples
+      - run: ruff format --check src tests examples
+      - run: diditsee models
+      - run: python -m pytest -q -m "not browser and not hf and not inference and not vllm"
+      - run: diditsee audit examples/inputs/train.jsonl
+      - run: diditsee demo
+      - run: python examples/audit.py
+  browser-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[dev,browser]"
+      - run: python -m playwright install --with-deps chromium --only-shell
+      - run: python -m pytest -q -m browser
+        env:
+          DIDITSEE_BROWSER: "1"
+      - run: python -m build
+      - run: |
+          python -m venv /tmp/check
+          /tmp/check/bin/python -m pip install dist/*.whl
+          cd /tmp
+          /tmp/check/bin/diditsee demo
